@@ -23,10 +23,7 @@ The project uses **SQL Server, Python, and Power BI** to transform transaction-l
 - [Dashboard](#dashboard)
 - [Tools and Technologies](#tools-and-technologies)
 - [Project Workflow](#project-workflow)
-- [Repository Structure](#repository-structure)
 - [How to Run the Project](#how-to-run-the-project)
-- [Limitations](#limitations)
-- [Further Improvements](#further-improvements)
 
 ## Project Overview
 
@@ -159,8 +156,6 @@ The dataset ends on January 18, 2025. January 2025 is therefore a partial month 
 - Use consistent date boundaries when comparing different periods.
 - Document any filtering, transformation, or imputation applied during analysis.
 
-For more detail, see the [Data Quality Assessment](docs/data_quality.md).
-
 ## Key Performance Indicators
 
 The project uses the following KPIs to evaluate sales performance.
@@ -283,51 +278,6 @@ The project follows an end-to-end analytics workflow.
 7. **Power BI development:** Build the semantic model, DAX measures, report pages, filters, and drill-through interactions.
 8. **Insight communication:** Summarize findings, explain data limitations, and propose areas for further business investigation.
 
-## Repository Structure
-
-The following is the intended project organization. Some supporting files may be added as the project develops.
-
-```text
-Retail-Sales-Analytics/
-│
-├── data/
-│   ├── raw/
-│   │   └── retail_store_sales.csv
-│   └── processed/
-│
-├── src/
-│   ├── analysis/
-│   │   └── Retail_Sales_Analysis.sql
-│   └── modeling/
-│       └── build_model.py
-│
-├── powerbi/
-│   └── RetailSales.pbip
-│
-├── reports/
-│   ├── management_summary.md
-│   ├── insights.md
-│   └── portfolio.md
-│
-├── docs/
-│   ├── data_quality.md
-│   ├── kpis.md
-│   ├── model.md
-│   ├── reproduction.md
-│   └── deliverables.md
-│
-├── analysis/
-│   └── results/
-│
-├── tests/
-│
-├── assets/
-│   └── dashboard_previews/
-│
-├── .gitignore
-└── README.md
-```
-
 ## How to Run the Project
 
 ### 1. Prepare the environment
@@ -364,48 +314,3 @@ The script is expected to generate the processed tables used by the SQL and Powe
 2. Configure the data source path according to the [Reproduction Guide](docs/reproduction.md).
 3. Apply the changes and refresh the model.
 4. Review the report pages and interact with the available filters and drill-through features.
-
-## Limitations
-
-The dataset supports useful descriptive and comparative analysis, but several limitations should be considered:
-
-- **Unspecified currency:** The source data does not identify the currency or monetary unit.
-- **Missing discount status:** 33.39% of records have no recorded discount status.
-- **Missing transaction spending:** 604 transactions have no `Total Spent` value.
-- **Missing item labels:** 1,213 records do not have an item label.
-- **Limited customer population:** The dataset contains 25 distinct customer IDs, which may limit generalization.
-- **Partial final month:** January 2025 contains data only through January 18.
-- **No discount amount or promotion details:** The dataset cannot independently establish the financial impact or causal effectiveness of discounts.
-- **No cost information:** Profit, gross margin, and product profitability cannot be calculated reliably from the supplied columns alone.
-
-These limitations should be made explicit when interpreting results or presenting recommendations.
-
-## Further Improvements
-
-Potential next steps include:
-
-- Build customer segments using purchase frequency, recorded revenue, and AOV.
-- Analyze customer retention and repeat-purchase behavior over time.
-- Investigate seasonal patterns using comparable periods.
-- Add product-level performance monitoring and category contribution tracking.
-- Explore customer and channel combinations to identify purchasing patterns.
-- Improve discount data completeness and capture discount amounts or promotion identifiers.
-- Incorporate cost and inventory data to extend the project from sales analysis to profitability and operational analysis.
-- Add automated data-quality checks and repeatable analytical tests.
-
----
-
-## Project Deliverables
-
-- [SQL Server analysis](src/analysis/Retail_Sales_Analysis.sql)
-- [Management summary](reports/management_summary.md)
-- [Detailed insights and recommendations](reports/insights.md)
-- [Data quality assessment](docs/data_quality.md)
-- [KPI definitions](docs/kpis.md)
-- [Dimensional model](docs/model.md)
-- [Reproduction guide](docs/reproduction.md)
-- [Portfolio walkthrough](reports/portfolio.md)
-
----
-
-*This project is intended for learning and portfolio demonstration. All findings should be interpreted within the scope and limitations of the available dataset.*
