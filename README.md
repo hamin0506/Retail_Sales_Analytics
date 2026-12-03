@@ -207,7 +207,7 @@ The purpose of these questions is to move beyond high-level reporting and identi
 
 ### Q1 · Transaction counts explain most of the largest monthly swings
 
-The largest monthly gain came in January 2023. Recorded revenue rose **9,851.50 (+25.79%)** from December as transactions with recorded spending increased from 287 to 362, while AOV edged down from 133.10 to 132.74. February 2024 saw the largest drop, **10,763.50 (−22.47%)**. Both transaction count and AOV contributed to the decline (−7,497.92 and −3,265.58, respectively). February had two fewer days than January, but daily revenue also fell from 1,545.44 to 1,280.86. Changes in spend completeness affect the transaction counts used in this comparison. [Monthly analysis](analysis/results/analytical/q1.json)
+The largest monthly gain came in January 2023. Recorded revenue rose **9,851.50 (+25.79%)** from December as transactions with recorded spending increased from 287 to 362, while AOV edged down from 133.10 to 132.74. February 2024 saw the largest drop, **10,763.50 (−22.47%)**. Both transaction count and AOV contributed to the decline (−7,497.92 and −3,265.58, respectively). February had two fewer days than January, but daily revenue also fell from 1,545.44 to 1,280.86. Changes in spend completeness affect the transaction counts used in this comparison. 
 
 ### Q2 · Milk Products led December growth and the subsequent matched-period decline
 
@@ -258,7 +258,15 @@ The Power BI report is organized into three pages to support different levels of
 | [Sales Channels and Customers] | Channel comparison by revenue, transactions, and AOV; customer purchase frequency and AOV; discount-status distribution |
 
 The dashboard is designed to let users move from an overall performance view to more detailed category, item, channel, and customer analysis.
+Sales Overview
 <img width="1305" height="717" alt="image" src="https://github.com/user-attachments/assets/4875646c-73c5-47ad-9683-160f772cf880" />
+
+Categories and Items
+<img width="1297" height="711" alt="image" src="https://github.com/user-attachments/assets/bf811580-66ab-49d6-a671-9522f83cdbe6" />
+
+Sales Channels and Customers
+<img width="1281" height="706" alt="image" src="https://github.com/user-attachments/assets/46f79f6e-31ff-4c7d-8bf0-498c2f651ea8" />
+
 
 ## Tools and Technologies
 
@@ -282,51 +290,6 @@ The project follows an end-to-end analytics workflow.
 6. **Python validation:** Inspect prepared data and validate important calculations where applicable.
 7. **Power BI development:** Build the semantic model, DAX measures, report pages, filters, and drill-through interactions.
 8. **Insight communication:** Summarize findings, explain data limitations, and propose areas for further business investigation.
-
-## Repository Structure
-
-The following is the intended project organization. Some supporting files may be added as the project develops.
-
-```text
-Retail-Sales-Analytics/
-│
-├── data/
-│   ├── raw/
-│   │   └── retail_store_sales.csv
-│   └── processed/
-│
-├── src/
-│   ├── analysis/
-│   │   └── Retail_Sales_Analysis.sql
-│   └── modeling/
-│       └── build_model.py
-│
-├── powerbi/
-│   └── RetailSales.pbip
-│
-├── reports/
-│   ├── management_summary.md
-│   ├── insights.md
-│   └── portfolio.md
-│
-├── docs/
-│   ├── data_quality.md
-│   ├── kpis.md
-│   ├── model.md
-│   ├── reproduction.md
-│   └── deliverables.md
-│
-├── analysis/
-│   └── results/
-│
-├── tests/
-│
-├── assets/
-│   └── dashboard_previews/
-│
-├── .gitignore
-└── README.md
-```
 
 ## How to Run the Project
 
@@ -394,18 +357,4 @@ Potential next steps include:
 - Add automated data-quality checks and repeatable analytical tests.
 
 ---
-
-## Project Deliverables
-
-- [SQL Server analysis](src/analysis/Retail_Sales_Analysis.sql)
-- [Management summary](reports/management_summary.md)
-- [Detailed insights and recommendations](reports/insights.md)
-- [Data quality assessment](docs/data_quality.md)
-- [KPI definitions](docs/kpis.md)
-- [Dimensional model](docs/model.md)
-- [Reproduction guide](docs/reproduction.md)
-- [Portfolio walkthrough](reports/portfolio.md)
-
----
-
 *This project is intended for learning and portfolio demonstration. All findings should be interpreted within the scope and limitations of the available dataset.*
