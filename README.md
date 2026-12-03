@@ -259,14 +259,14 @@ The Power BI report is organized into three pages to support different levels of
 
 The dashboard is designed to let users move from an overall performance view to more detailed category, item, channel, and customer analysis.
 
-**Sales Overview
-**<img width="1305" height="717" alt="image" src="https://github.com/user-attachments/assets/4875646c-73c5-47ad-9683-160f772cf880" />
+**Sales Overview**
+<img width="1305" height="717" alt="image" src="https://github.com/user-attachments/assets/4875646c-73c5-47ad-9683-160f772cf880" />
 
-**Categories and Items
-**<img width="1297" height="711" alt="image" src="https://github.com/user-attachments/assets/bf811580-66ab-49d6-a671-9522f83cdbe6" />
+**Categories and Items**
+<img width="1297" height="711" alt="image" src="https://github.com/user-attachments/assets/bf811580-66ab-49d6-a671-9522f83cdbe6" />
 
-**Sales Channels and Customers
-**<img width="1281" height="706" alt="image" src="https://github.com/user-attachments/assets/46f79f6e-31ff-4c7d-8bf0-498c2f651ea8" />
+**Sales Channels and Customers**
+<img width="1281" height="706" alt="image" src="https://github.com/user-attachments/assets/46f79f6e-31ff-4c7d-8bf0-498c2f651ea8" />
 
 
 ## Tools and Technologies
