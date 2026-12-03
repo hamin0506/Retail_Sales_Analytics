@@ -6,8 +6,6 @@ The project uses **SQL Server, Python, and Power BI** to transform transaction-l
 
 > **Dataset scope:** 12,575 distinct transactions recorded between January 1, 2022 and January 18, 2025. The dataset contains 25 customers, 8 product categories, and 200 distinct item labels.
 
-[SQL Server analysis](src/analysis/Retail_Sales_Analysis.sql) · [Management summary](reports/management_summary.md) · [Power BI project](powerbi/RetailSales.pbip) · [Portfolio walkthrough](reports/portfolio.md)
-
 ---
 
 ## Table of Contents
@@ -23,7 +21,6 @@ The project uses **SQL Server, Python, and Power BI** to transform transaction-l
 - [Dashboard](#dashboard)
 - [Tools and Technologies](#tools-and-technologies)
 - [Project Workflow](#project-workflow)
-- [Repository Structure](#repository-structure)
 - [How to Run the Project](#how-to-run-the-project)
 - [Limitations](#limitations)
 - [Further Improvements](#further-improvements)
@@ -159,8 +156,6 @@ The dataset ends on January 18, 2025. January 2025 is therefore a partial month 
 - Use consistent date boundaries when comparing different periods.
 - Document any filtering, transformation, or imputation applied during analysis.
 
-For more detail, see the [Data Quality Assessment](docs/data_quality.md).
-
 ## Key Performance Indicators
 
 The project uses the following KPIs to evaluate sales performance.
@@ -191,8 +186,6 @@ The project uses the following KPIs to evaluate sales performance.
 
 **Metric interpretation:** Total recorded revenue is calculated from non-missing `Total Spent` values. AOV is calculated using the 11,971 transactions with recorded spending. Missing spending is excluded from the AOV denominator; a recorded zero, if present, remains a valid recorded value. The source does not specify a currency or unit, so monetary figures are presented without a currency symbol.
 
-See [KPI Definitions](docs/kpis.md) for the detailed calculation rules.
-
 ## Business Questions
 
 The SQL analysis is organized around eight business questions.
@@ -220,51 +213,52 @@ The largest monthly gain came in January 2023. Recorded revenue rose **9,851.50 
 
 From November to December 2024, recorded revenue grew **4,390.50 (+9.96%)**. More transactions with recorded spending accounted for 3,356.49 of the gain. Milk Products contributed +2,792.00, while Electric household essentials (−1,139.50) and Food (−557.00) offset part of the increase.
 
-The picture changed when comparing **January 1–18, 2025 with December 1–18, 2024**. Revenue fell 961.00 (−3.63%) even as transactions with recorded spending rose from 197 to 202. AOV fell from 134.57 to 126.48. Milk Products declined by 2,901.50, partly offset by a 768.50 gain in Computers and electric accessories. [Matched-period results](analysis/results/analytical/q1.json) · [Category contributions](analysis/results/analytical/q2.json)
+The picture changed when comparing **January 1–18, 2025 with December 1–18, 2024**. Revenue fell 961.00 (−3.63%) even as transactions with recorded spending rose from 197 to 202. AOV fell from 134.57 to 126.48. Milk Products declined by 2,901.50, partly offset by a 768.50 gain in Computers and electric accessories. 
 
 ### Q3 · Three items accounted for most of the December Milk Products gain
 
 `Item_19_MILK`, `Item_18_MILK`, and `Item_23_MILK` together added **2,597.50**, or **93.03% of the category’s net increase**. The last two had zero transactions in November. Both channels contributed to all three gains. For `Item_19_MILK`, the largest contributor, in-store sales added 832.00 and online sales added 448.00.
 
-The largest category movement across the monthly comparisons occurred in Butchers from February to March 2022 (−3,977.50). Three items accounted for 65.77% of that net decline. The largest fall was in `Item_25_BUT` (−1,517.00), which went from eight transactions to zero. Two items with missing spend had no measurable change and were excluded from the ranking. [Item and channel breakdown](analysis/results/analytical/q3.json)
+The largest category movement across the monthly comparisons occurred in Butchers from February to March 2022 (−3,977.50). Three items accounted for 65.77% of that net decline. The largest fall was in `Item_25_BUT` (−1,517.00), which went from eight transactions to zero. Two items with missing spend had no measurable change and were excluded from the ranking. 
 
 ### Q4 · December shoppers bought more units per transaction
 
-Among transactions with recorded spend, quantity, and unit price, December 2024 AOV rose **3.00** from November. More units per transaction contributed +10.80, while a shift toward lower-priced items offset 7.79. The two contributions are rounded separately. Each of the 200 category–item combinations had a fixed recorded unit price, so the lower weighted price reflects a change in the mix of products sold. [AOV and product mix](analysis/results/analytical/q4.json)
+Among transactions with recorded spend, quantity, and unit price, December 2024 AOV rose **3.00** from November. More units per transaction contributed +10.80, while a shift toward lower-priced items offset 7.79. The two contributions are rounded separately. Each of the 200 category–item combinations had a fixed recorded unit price, so the lower weighted price reflects a change in the mix of products sold. 
 
 ### Q5 · The online revenue lead varied by category
 
-Online sales generated **791,401.00** versus **760,670.00** in-store over the full period. Online had both more transactions with recorded spending (6,068 versus 5,903) and a higher AOV (130.42 versus 128.86). Computers and electric accessories had the largest online advantage (+16,045.50), while Furniture earned 3,912.00 more in-store. Food offers a comparison at the same transaction count: both channels had 794 transactions, and the higher-priced online product mix contributed +4.08 to the online AOV difference among complete records. [Channel comparisons](analysis/results/analytical/q5.json)
+Online sales generated **791,401.00** versus **760,670.00** in-store over the full period. Online had both more transactions with recorded spending (6,068 versus 5,903) and a higher AOV (130.42 versus 128.86). Computers and electric accessories had the largest online advantage (+16,045.50), while Furniture earned 3,912.00 more in-store. Food offers a comparison at the same transaction count: both channels had 794 transactions, and the higher-priced online product mix contributed +4.08 to the online AOV difference among complete records.
 
 ### Q6 · The best-selling items by volume could rank much lower by revenue
 
-In Beverages, `Item_2_BEV` led on volume (693 units) but ranked 17th on revenue (4,504.50). `Item_24_BEV` ranked tenth on volume (406 units) and second on revenue (16,037.00). Furniture showed a similar pattern: `Item_2_FUR` ranked second by units and 16th by revenue, while `Item_23_FUR` ranked eighth and third, respectively. Reviewing the two ranks together distinguishes high-volume items from large revenue contributors. [Item rankings](analysis/results/analytical/q6.json)
+In Beverages, `Item_2_BEV` led on volume (693 units) but ranked 17th on revenue (4,504.50). `Item_24_BEV` ranked tenth on volume (406 units) and second on revenue (16,037.00). Furniture showed a similar pattern: `Item_2_FUR` ranked second by units and 16th by revenue, while `Item_23_FUR` ranked eighth and third, respectively. Reviewing the two ranks together distinguishes high-volume items from large revenue contributors. 
 
 ### Q7 · Frequent purchases distinguished the highest-spending customers
 
-Among the 25 customers, `CUST_24` led with **68,452.00** in recorded spending across 543 transactions. Of these, 519 had recorded spending, the highest count in the cohort. The customer ranked ninth by AOV (131.89). For each of the top three spenders, purchase frequency contributed more than AOV to the spending gap relative to the average customer. [Customer rankings and contributions](analysis/results/analytical/q7.json)
+Among the 25 customers, `CUST_24` led with **68,452.00** in recorded spending across 543 transactions. Of these, 519 had recorded spending, the highest count in the cohort. The customer ranked ninth by AOV (131.89). For each of the top three spenders, purchase frequency contributed more than AOV to the spending gap relative to the average customer. 
 
 ### Q8 · Discount-group differences changed direction across categories
 
-Transactions marked as discounted had higher AOV in **8 of 16** category–channel combinations and higher average quantity in **6 of 16**. Online Patisserie recorded an AOV difference of +26.28 and a quantity difference of +0.69 units for discounted versus undiscounted transactions. Online Computers and electric accessories showed the opposite pattern (−17.23 and −0.53). Discount status was unknown for 4,199 transactions (33.39%). Unknowns are excluded from these comparisons, and evaluating promotional effectiveness would require discount amounts and information on how offers were assigned. [Discount comparisons](analysis/results/analytical/q8.json)
+Transactions marked as discounted had higher AOV in **8 of 16** category–channel combinations and higher average quantity in **6 of 16**. Online Patisserie recorded an AOV difference of +26.28 and a quantity difference of +0.69 units for discounted versus undiscounted transactions. Online Computers and electric accessories showed the opposite pattern (−17.23 and −0.53). Discount status was unknown for 4,199 transactions (33.39%). Unknowns are excluded from these comparisons, and evaluating promotional effectiveness would require discount amounts and information on how offers were assigned. 
 
 ### Overall interpretation
 
-Start the next sales review with the three Milk Products items that drove December growth. Compare their contributions by channel over the matched January dates and check spend completeness in both periods before treating the December pattern as recurring. [Detailed insights and recommendations](reports/insights.md)
+Start the next sales review with the three Milk Products items that drove December growth. Compare their contributions by channel over the matched January dates and check spend completeness in both periods before treating the December pattern as recurring.
 
 ## Dashboard
 
 The Power BI report is organized into three pages to support different levels of business analysis.
 
-![Power BI Sales Overview showing KPI cards, monthly revenue, and category contribution](assets/dashboard_previews/sales-overview.png)
+![Power BI Sales Overview showing KPI cards, monthly revenue, and category contribution]
 
 | Dashboard page | Main contents |
 |---|---|
 | Sales Overview | Recorded revenue, distinct transactions, AOV, spend completeness, monthly trends, and category contributions |
-| [Categories and Items](assets/dashboard_previews/categories-and-items.png) | Monthly drill-through, category movement rankings, and item-level revenue and quantity comparisons |
-| [Sales Channels and Customers](assets/dashboard_previews/sales-channels-and-customers.png) | Channel comparison by revenue, transactions, and AOV; customer purchase frequency and AOV; discount-status distribution |
+| [Categories and Items] | Monthly drill-through, category movement rankings, and item-level revenue and quantity comparisons |
+| [Sales Channels and Customers] | Channel comparison by revenue, transactions, and AOV; customer purchase frequency and AOV; discount-status distribution |
 
 The dashboard is designed to let users move from an overall performance view to more detailed category, item, channel, and customer analysis.
+<img width="1305" height="717" alt="image" src="https://github.com/user-attachments/assets/4875646c-73c5-47ad-9683-160f772cf880" />
 
 ## Tools and Technologies
 
